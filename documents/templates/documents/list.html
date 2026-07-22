@@ -1,0 +1,18 @@
+{% extends 'documents/base.html' %}
+{% block content %}
+<h2>All Documents</h2>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="title" placeholder="New document title" required>
+    <button type="submit">Create Document</button>
+</form>
+<hr>
+{% for doc in documents %}
+<div style="padding: 8px 0; border-bottom: 1px solid #eee;">
+    <a href="{% url 'document_editor' doc.id %}">{{ doc.title }}</a>
+    <small style="color: #666;"> — by {{ doc.created_by.username }}, {{ doc.created_at|date:"M d, Y" }}</small>
+</div>
+{% empty %}
+<p>No documents yet. Create one above.</p>
+{% endfor %}
+{% endblock %}
